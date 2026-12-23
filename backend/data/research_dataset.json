@@ -1,0 +1,703 @@
+{
+  "_meta": {
+    "purpose": "Sourced reference dataset for the CleanBharat app's education module, legal-escalation copy, and localized 'did you know' facts. Every entry has a source and date so nothing is presented as live/real-time when it isn't.",
+    "compiled": "2026-08-17",
+    "city_scope": "45 major cities covered (42 dataset entries, some grouped by shared river e.g. Coimbatore/Tirupur, Faridabad/Gurugram, Ranchi/Jamshedpur). Depth varies: most have deep, multi-source pollution + health data; a handful of the latest additions (Chandigarh, Gwalior, Aurangabad, Thiruvananthapuram, Dehradun, Visakhapatnam) are honestly flagged as lighter 'fallback' entries pending a dedicated research pass. Towns and rural areas intentionally excluded per project scope.",
+    "note": "No entry here is a live feed. Waste/animal-impact and river-pollution figures are periodic government/NGO data, refreshed only when new official reports are published (see 'refresh_cadence' per section)."
+  },
+
+  "national_waste_stats": {
+    "refresh_cadence": "annual (CPCB / MoEFCC reports)",
+    "facts": [
+      {
+        "stat": "India generates an average of 170,338 tonnes of municipal solid waste per day (2021-22)",
+        "detail": "Only about 91,512 tonnes/day of that is formally treated — roughly half.",
+        "source": "CPCB, via Earth5R analysis",
+        "year": 2022
+      },
+      {
+        "stat": "Urban municipal solid waste is projected to nearly triple: 62 million tonnes/year (2015) to up to 165 million tonnes/year by 2030",
+        "source": "International Trade Administration / research estimate cited by Earth5R",
+        "year": "2015 baseline, 2030 projection"
+      },
+      {
+        "stat": "MSW generation crossed 170,300 tonnes/day in FY2022, up ~6% year-on-year",
+        "detail": "Maharashtra produced the most of any state that year.",
+        "source": "MOSPI, via Statista",
+        "year": "FY2022"
+      },
+      {
+        "stat": "Historically only about a fifth of India's daily waste was properly treated before landfill/open dumping, and under the old rules only ~25% of waste-processing facilities ran at full capacity",
+        "source": "GreenMyna, summarizing CPCB/MoEFCC data",
+        "year": 2026
+      }
+    ]
+  },
+
+  "regulatory_framework": {
+    "swm_rules_2016": {
+      "status": "Superseded April 1, 2026 — kept here for historical/comparison content only",
+      "key_points": [
+        "Established local-body power to frame bye-laws and levy spot fines for littering and non-segregation.",
+        "Zero tolerance for dumping, burning, or depositing waste on streets, open spaces, drains, or water bodies.",
+        "Introduced the three-stream color-coded bin system: Green (wet/organic), Blue (dry/recyclable), Black/Red (domestic hazardous).",
+        "Aligned with the 'polluter pays' principle (Indian Council for Enviro-Legal Action v. Union of India, 1996)."
+      ],
+      "source": "MoEFCC notification, Down To Earth, LawArticle"
+    },
+    "swm_rules_2026": {
+      "status": "Current law — notified 28 Jan 2026, in force from 1 Apr 2026",
+      "key_points": [
+        "Mandatory FOUR-stream segregation at source: Wet, Dry, Sanitary, and Special-care/Domestic Hazardous waste.",
+        "Introduces 'Extended Bulk Waste Generator Responsibility' (EBWGR) — entities above defined thresholds (20,000 sq.m floor area, 40,000+ litres/day water use, or 100+ kg/day waste) must process their own waste.",
+        "Environmental compensation ('polluter pays') for non-compliance: no registration, false reporting, forged documents, or improper handling. CPCB sets guidelines; State Pollution Control Boards levy the compensation.",
+        "Mandates a Centralised Online Portal to track collection, transport, and processing at every stage.",
+        "Material Recovery Facilities (MRFs) formally recognised as sorting/deposition points for e-waste, sanitary, and special-care waste.",
+        "Applies to virtually everyone — govt, private, PPP, SEZs, railways, airports, defense establishments."
+      ],
+      "source": "PIB, MoEFCC Gazette Notification, Earth5R, Envac, ReCircle"
+    },
+    "right_to_public_services": {
+      "concept": "Most Indian states have a Right to Public Services / Citizen's Charter Act that sets binding deadlines for government service delivery and imposes per-day penalties on the responsible officer for delay.",
+      "example": "Odisha Right to Public Services Act, 2012 — Revisional Authority can fine a defaulting officer up to Rs 5,000, plus up to Rs 250/day of continued delay.",
+      "app_relevance": "This is the real legal basis for an in-app 'auto-generate formal escalation letter' feature once a garbage complaint's SLA is breached — NOT a claim that citizens can personally fine officials.",
+      "source": "Wikipedia (Odisha RTPS Act), Telangana citizen's charter reporting"
+    },
+    "ghmc_current_channels": {
+      "channels": ["MyGHMC mobile app", "GHMC online web portal", "Social media (Twitter/FB/Instagram)", "Weekly in-person 'Prajavani' at Circle Offices", "WhatsApp for garbage & C&D waste (published number, verify current one before shipping)", "Call centre 040-21111111"],
+      "gap_identified": "Escalation beyond the initial complaint is manual only — citizen must actively re-escalate to the Public Grievance Cell/Commissioner; there is no automatic SLA-breach mechanism or officer-level penalty trigger visible to the citizen.",
+      "source": "GHMC official channels via complainthub.org, taxlekka.com, X/GHMCOnline"
+    }
+  },
+
+  "bin_segregation_guide": {
+    "refresh_cadence": "static until next SWM rules revision",
+    "current_2026_system": {
+      "streams": [
+        {"name": "Wet Waste", "examples": "Food scraps, vegetable/fruit peels, cooked food leftovers, tea bags, garden waste", "note": "Compostable"},
+        {"name": "Dry Waste", "examples": "Paper, plastic, glass, metal, clean packaging", "note": "Recyclable — rinse before disposal"},
+        {"name": "Sanitary Waste", "examples": "Diapers, sanitary pads, bandages", "note": "Wrap separately, do not mix with dry/wet"},
+        {"name": "Special Care / Domestic Hazardous Waste", "examples": "Expired medicines, paint, batteries, CFL/tube lights, pesticide containers", "note": "Under 5% of total waste by volume but disproportionately hazardous if mixed in"}
+      ]
+    },
+    "legacy_color_code_still_seen_on_streets": [
+      {"color": "Green", "meaning": "Wet / biodegradable waste"},
+      {"color": "Blue", "meaning": "Dry / recyclable waste"},
+      {"color": "Yellow", "meaning": "Sanitary / household hazardous waste"},
+      {"color": "Red", "meaning": "Biomedical waste (mainly hospitals/clinics)"},
+      {"color": "Black", "meaning": "Sanitary or inert waste (usage varies by city)"}
+    ],
+    "note_for_app": "Color coding varies city to city and is mid-transition to the 2026 four-stream rule. App copy should show BOTH the stream name and note that colors vary locally — don't hard-code one color scheme as universal.",
+    "source": "SWM Rules 2016/2026, Swachh Bharat Mission materials, Saahas.org, Prakati.in"
+  },
+
+  "animal_impact": {
+    "refresh_cadence": "no live/national counter exists — periodic incident reports and studies only",
+    "honesty_note": "There is no official nationwide count of animal deaths from waste/plastic ingestion. Do not present a running counter.",
+    "facts": [
+      {"stat": "An estimated 5 million stray cattle roam Indian cities, many grazing on street litter", "source": "Deccan Herald / AFP", "year": 2021},
+      {"stat": "Roughly 1,000 cattle deaths per year in Faridabad alone linked to plastic ingestion", "source": "Plastic pollution research summary", "year": "recent, undated exact"},
+      {"stat": "60 cows died in a single week at one Hisar cattle shelter, postmortem attributed to excess polythene consumption", "source": "Hindustan Times / Pressreader", "year": 2020},
+      {"stat": "Vets have removed up to 71 kg of plastic, nails, and waste from a single cow's stomach in one operation", "source": "Deccan Herald / AFP, People For Animals Trust Faridabad", "year": 2021},
+      {"stat": "Three cows at one gaushala were found with ~40 kg of plastic each in their rumen after unexplained deaths", "source": "The Cool Down, citing Times of India", "year": 2023}
+    ],
+    "app_feature_design": "Instead of a fake live counter, use: (1) a dated 'documented incidents' panel citing these sourced figures, and (2) a crowdsourced, location-tagged 'Impact Wall' where users optionally flag 'animal affected here' with a photo when filing a littering/dumping report — this becomes genuinely live because it's the app's own growing dataset."
+  },
+
+  "cities": {
+    "_meta": "Major metros only, as requested — towns/rural areas out of scope for this dataset. Add more cities here following the same schema before submission if your target city isn't listed.",
+    "scope_covered": ["Hyderabad", "Delhi", "Bengaluru", "Mumbai", "Chennai", "Kanpur", "Lucknow", "Indore", "Mangalore", "Warangal"],
+    "tier_note": "Tier-1 metros (Hyderabad, Delhi, Bengaluru, Mumbai, Chennai) plus tier-2/3 cities (Kanpur, Lucknow, Indore, Mangalore, Warangal) added per project scope. Towns/rural areas intentionally excluded.",
+
+    "hyderabad": {
+      "water_bodies": ["Musi River", "Hussain Sagar"],
+      "pollution_facts": [
+        "Over 40% of Musi River samples fail basic water quality standards.",
+        "Musi ranked 22nd among 258 rivers assessed in a global 'pharmaceutical pollution in world rivers' study (Proceedings of the National Academy of Sciences).",
+        "BOD/COD/TDS indicators for the Musi have not improved since 2007 per Telangana State Pollution Control Board data, and have worsened in some stretches."
+      ],
+      "health_effects": [
+        "Downstream residents report elevated rates of arthritis, diarrhea, skin allergies, stomach pain, malaria, food poisoning, kidney problems, and jaundice.",
+        "Hyderabad flagged by NIEHS-cited research as a hotspot for water-borne disease risk: cholera, typhoid, hepatitis, dysentery."
+      ],
+      "infra_notes": "No dedicated public-toilet density survey found yet for Hyderabad specifically — use national SBM benchmark (1 per 7km) as fallback until local data is sourced.",
+      "sources": ["Journal of Rural and Community Studies (Musi study)", "The News Minute", "Joint Action for Water (JAW)", "Peoples Democracy", "Earth5R"]
+    },
+
+    "delhi": {
+      "water_bodies": ["Yamuna River"],
+      "pollution_facts": [
+        "Delhi is responsible for an estimated 76% of the Yamuna's total pollution despite only about 2% of the river's length running through the city.",
+        "Roughly 3.5 billion litres of sewage enter the Yamuna daily; Delhi has 37 sewage treatment plants (STPs) but they have not been sufficient to clean the river.",
+        "Thick toxic froth — from ammonia, phosphates, detergents/surfactants, and industrial effluent — recurs seasonally, especially post-Diwali/around Chhath Puja.",
+        "Oxygen levels in sections of the river regularly reach zero, killing aquatic life."
+      ],
+      "health_effects": [
+        "Experts link the froth's ammonia/phosphate content to respiratory and skin problems; bathing in the foam has been linked to skin ailments.",
+        "PFAS (persistent organic pollutants) detected are linked in broader research to liver damage, thyroid disease, raised cholesterol, immune/reproductive effects, and certain cancers.",
+        "Residents in informally-housed areas without piped water report drinking contaminated, discolored water out of necessity."
+      ],
+      "sources": ["Down To Earth", "National Herald India", "CNN via AOL", "Deccan Herald", "Yahoo News/CNN"]
+    },
+
+    "bengaluru": {
+      "water_bodies": ["Bellandur Lake", "Varthur Lake"],
+      "pollution_facts": [
+        "About 40% of Bengaluru's sewage is discharged into the catchment areas of Bellandur and Varthur lakes.",
+        "Bellandur Lake receives an estimated 500 million litres of untreated sewage daily and has repeatedly caught fire (notably May 2015 and Feb 2017) due to methane/oil buildup in the froth.",
+        "Toxic foam — high in ammonia and phosphate — regularly spills onto roads during monsoon season, blown by wind into traffic and nearby buildings.",
+        "A researcher tracking Varthur Lake since 1997 confirmed pollution has worsened year on year; nitrates found are carcinogenic."
+      ],
+      "health_effects": [
+        "Residents report skin irritation, itching, and eye-watering on contact with the foam.",
+        "The foam has been described by researchers as a breeding ground for disease and a genuine public health threat, separate from its role as a public nuisance.",
+        "Groundwater in the surrounding area has been contaminated."
+      ],
+      "infra_notes": "Bengaluru has just 1 public toilet complex per 24km of road vs the SBM guideline of 1 per 7km (Janaagraha survey); 204 surveyed toilets scored zero on a usability/amenities audit.",
+      "sources": ["Citizen Matters", "Down To Earth", "Al Jazeera", "National Geographic", "Deccan Herald", "The EarthView"]
+    },
+
+    "mumbai": {
+      "water_bodies": ["Mithi River"],
+      "pollution_facts": [
+        "Maharashtra Pollution Control Board data shows Mithi River BOD levels consistently exceeding 30 mg/L — about 10x the safe bathing limit.",
+        "The river's plastic-choked channel was unable to drain the city during the catastrophic 2005 Mumbai floods, turning a natural disaster into a compounded man-made one.",
+        "Heavy metals (cyanide, along with elevated COD, oil and grease) have been documented at sampling stations near unauthorized industrial encroachments along the river.",
+        "The river runs through Dharavi, one of Asia's largest informal settlements, and its 18km course has become largely an open sewer for wastewater and industrial waste."
+      ],
+      "health_effects": [
+        "No single consolidated public-health study found yet specific to Mithi residents — flag as a research gap; use the flood-risk and heavy-metal contamination framing as your factual anchor instead of unverified health claims."
+      ],
+      "sources": ["Earth5R (10 Most Polluted Rivers analysis)", "We Are Water", "sapub.org heavy metals study", "Hindustan Times/Pressreader"]
+    },
+
+    "chennai": {
+      "water_bodies": ["Cooum River", "Adyar River", "Buckingham Canal"],
+      "pollution_facts": [
+        "CPCB has ranked the Cooum as the most polluted river in India; it has a BOD of 345 mg/L against a safe bathing standard of 3 mg/L — over 100x the limit.",
+        "The Adyar River has a BOD of about 40 mg/L, also far above the safe threshold.",
+        "No dissolved oxygen was found at 23 locations along the Adyar and 18 along the Cooum in CPCB testing — both are effectively ecologically dead in stretches.",
+        "An estimated 30% of Chennai's untreated sewage goes directly into the Cooum, 60% into the Buckingham Canal, and 10% into the Adyar.",
+        "The Cooum riverbed near Egmore is black, with toxic gas (hydrogen sulphide, methane) accumulation from anaerobic decomposition."
+      ],
+      "health_effects": [
+        "No consolidated resident health-impact study found yet specific to Cooum/Adyar communities — flag as research gap; anchor city messaging on the BOD/dissolved-oxygen data and sewage-percentage figures, which are robust and CPCB-sourced."
+      ],
+      "sources": ["Citizen Matters", "Earth5R", "Wikipedia (Adyar River)", "Springer/sapub coastal pollutant transport study"]
+    },
+
+    "kanpur": {
+      "water_bodies": ["Ganga River (Kanpur stretch)"],
+      "pollution_facts": [
+        "Kanpur's eastern districts host about 350 industrial leather tanneries, many discharging untreated waste — chromium, mercury, arsenic — into groundwater and the Ganga.",
+        "A 1997 CPCB study found hexavalent chromium (Cr VI) in Kanpur groundwater at 6.2 mg/L against an Indian government limit of 0.05 mg/L — over 120x the permissible level.",
+        "The Noraiakheda settlement (~30,000 people) sits atop a toxic chromium sludge plume from an old chemical plant that once supported the tanneries; the sludge is flammable and periodically catches fire in summer, releasing toxins into the air.",
+        "Multiple peer-reviewed studies confirm heavy metal contamination (iron, chromium, cadmium, copper, lead) in the Ganga at Kanpur from tannery effluent."
+      ],
+      "health_effects": [
+        "Hexavalent chromium exposure is linked to lung cancer, liver failure, kidney damage, and premature dementia.",
+        "A cross-sectional health study of tannery workers found significantly elevated rates of dermatitis, ulcers, nasal septum perforation, and respiratory illness, including nasal/lung cancers, versus a non-exposed control group.",
+        "Dust from the chromium sludge, spread by summer heat and wind, poses an inhalation risk to nearby residents beyond just occupational exposure."
+      ],
+      "sources": ["Pure Earth (Kanpur Groundwater Pollution / Chromium Remediation Project)", "Auctores journal", "ResearchGate heavy metals study", "PMC occupational health study", "Springer/ScienceDirect economics-of-pollution papers"]
+    },
+
+    "lucknow": {
+      "water_bodies": ["Gomti River"],
+      "pollution_facts": [
+        "CPCB has listed the Lucknow-Jaunpur stretch of the Gomti among the most polluted river stretches in the country.",
+        "Untreated sewage makes up roughly 80% of Lucknow's wastewater discharge into the Gomti; one estimate puts sewage generation at 450-675 MLD against only ~300-396 MLD actually treated — meaning well over a third goes in untreated.",
+        "Measured BOD around 30.7 ppm and dissolved oxygen as low as 0.9 ppm — far outside safe ranges for aquatic life.",
+        "Fecal coliform counts exceed 100,000 MPN/100ml in some stretches; heavy metals (lead, cadmium, chromium) exceed WHO safety limits."
+      ],
+      "health_effects": [
+        "Direct sewage discharge has been linked to rising waterborne disease rates — cholera, dysentery, hepatitis — in areas along the river.",
+        "A study in the Indian Journal of Public Health found significantly higher gastrointestinal infection rates near polluted Gomti stretches, especially in children and the elderly.",
+        "Health risk assessments flag particular non-carcinogenic risk for children in downstream areas.",
+        "Urban flooding (worsened by river pollution/encroachment) has been linked by India's National Centre for Disease Control to increased spread of dengue and chikungunya."
+      ],
+      "sources": ["BioOne / ResearchGate water quality assessment", "Earth5R", "JIAEM journal", "IamRenew"]
+    },
+
+    "indore": {
+      "water_bodies": ["Kanh River", "Saraswati River", "Sirpur Lake", "Bilawali Lake"],
+      "pollution_facts": [
+        "Despite Indore's Swachh Survekshan cleanliness rankings, its Kanh and Saraswati rivers are severely polluted: about 9km of the Kanh within city limits is described by researchers as unfit for any human use.",
+        "A joint committee report to the National Green Tribunal (Aug 2023) found the Indore Municipal Corporation's own sewage-generation figures unreliable, and unabated wastewater flows into major water bodies including Sirpur and Bilawali lakes.",
+        "The Kanh and Saraswati became so degraded from sewage since the early 1990s that Indore now sources its drinking water from the distant Narmada river instead.",
+        "IMPORTANT — a 2025-26 real crisis: bacterial contamination of Indore's municipal drinking water in the Bhagirathpura locality (from Dec 29, 2025) caused a confirmed public health emergency — at least 15-32 deaths (source figures vary/updated over time) and 270-1400 people hospitalised or sickened, per Wikipedia and ETV Bharat reporting."
+      ],
+      "health_effects": [
+        "The Bhagirathpura contamination event is your strongest, most current cautionary example: a city famous for cleanliness still suffered a fatal water-borne disease outbreak from underlying sewage/water infrastructure failure — a powerful, sourced counter to complacency."
+      ],
+      "sources": ["Down To Earth", "Wikipedia (Kanh River, Saraswati River, 2025 Indore drinking water contamination)", "ETV Bharat", "PubMed (Sewage Pollution in Water Supply in Indore)", "NGT order via India Environment Portal"]
+    },
+
+    "mangalore": {
+      "water_bodies": ["Netravati River", "Gurupura River", "Phalguni River", "Nandini River", "Mangalore coastal waters"],
+      "pollution_facts": [
+        "The Netravati is Mangaluru's primary drinking-water source, yet at least 12 locations within Bantwal town alone have raw sewage flowing directly into the river.",
+        "A planned Phase 2 underground drainage (UGD) project (Rs 56.5 crore, approved) had seen no execution a year after approval, per 2025 reporting.",
+        "Mangalore's coast receives pollution from oil refineries, iron ore residue, and chemical factories, in addition to municipal sewage.",
+        "A 2021 cleanup near the Nethravathi Bridge removed 14 tonnes of litter/microplastics — estimated at just ~10% of total dumped waste; a 2020 study found 288 microplastic pieces per cubic metre of water.",
+        "NGT has taken suo motu action multiple times over pollution in the Phalguni and Nandini rivers, and fish kills have been reported in the Gurupura River from industrial effluent."
+      ],
+      "health_effects": [
+        "Residents and local reporting raise 'potential outbreaks of infectious diseases' as the direct concern from sewage entering the primary drinking-water source; no consolidated epidemiological study found yet — flag as research gap, anchor messaging on the sewage-into-drinking-source fact instead."
+      ],
+      "sources": ["Daijiworld", "ResearchGate/IJST coastal pollution study", "Biotope Aquarium Project", "Down To Earth (Karnataka rivers)", "Deccan Herald"]
+    },
+
+    "warangal": {
+      "water_bodies": ["Bhadrakali Lake"],
+      "pollution_facts": [
+        "The historic Bhadrakali Lake (built 12th century by the Kakatiya dynasty), once Warangal's main drinking-water source, has shrunk from an original ~382-621 acres due to encroachment (over 200 acres lost) and roughly 2 metres of silt accumulation.",
+        "Its water is polluted by sewage released from surrounding zoo park facilities, function halls, and illegal apartment construction, plus dense water hyacinth growth.",
+        "The lake has needed active desilting/restoration efforts (2023-2024), during which a bund breach caused localized flooding concern for downstream residents."
+      ],
+      "health_effects": [
+        "No consolidated public-health study specific to Bhadrakali Lake found yet — flag as research gap. Anchor city messaging on the encroachment/silt/sewage facts and the loss of the lake as a drinking-water source instead of unverified health claims."
+      ],
+      "sources": ["Telangana Today", "Deccan Chronicle", "Wikipedia (Bhadrakali Lake)", "IASGyan UPSC notes"]
+    },
+
+    "ludhiana": {
+      "water_bodies": ["Buddha Nullah (Buddha Dariya)", "Sutlej River"],
+      "pollution_facts": [
+        "Buddha Nullah, a ~14-40km stream through Ludhiana, carries effluent from an estimated 2,000+ factories plus untreated domestic sewage, dyeing/electroplating chemical waste, and agricultural runoff — accounts for an estimated 90% of all pollution in the Sutlej river.",
+        "Declared a critically polluted area by the Union Ministry of Environment & Forests in 2010.",
+        "Punjab Pollution Control Board testing (April 2019) found Sutlej's BOD at 1.0-3.0 mg/L upstream of the Buddha Nullah confluence, spiking to 90 mg/L just 100m downstream — a 30-90x jump in one point.",
+        "Groundwater samples within a 6km stretch of the nullah were found unfit for drinking; heavy metals detected include lead, chromium, cadmium, mercury, and nickel, all far exceeding permissible limits.",
+        "Known locally as 'Kala Pani' (Black Water) — the subject of an active citizen protest movement (Kale Pani Da Morcha)."
+      ],
+      "health_effects": [
+        "A 2024 ICMR-linked study found people living near Punjab's polluted river drains, including Buddha Nullah, are highly prone to cancer.",
+        "A 2015 Punjab government study found 136 cancer patients per 100,000 population in Muktsar district (downstream, Malwa region), against a national average of 96 per 100,000 — Malwa region overall averaged 107 per 100,000.",
+        "Downstream villagers report widespread cancers, dental problems, skin issues, and intellectual disabilities in children, alongside routine sightings of animal carcasses in canal water fed by the Sutlej.",
+        "This is one of the most severe, best-documented water-pollution-to-health-outcome links in the entire dataset — strong candidate for a headline 'did you know' fact."
+      ],
+      "sources": ["Down To Earth (multiple reports)", "GroundReport.in", "Civil Society Magazine", "Tribune India", "SikhPA"]
+    },
+
+    "coimbatore_tirupur": {
+      "note": "Grouped — the Noyyal river's pollution is centered on Tirupur (in Tirupur/Coimbatore district) but affects the whole Coimbatore-Tirupur-Karur-Erode corridor.",
+      "water_bodies": ["Noyyal River"],
+      "pollution_facts": [
+        "The Noyyal, flowing ~40km through Coimbatore, Tirupur, Karur, and Erode districts, is severely polluted by dyeing/bleaching effluent from Tirupur's textile industry — described by a farmers' conference as effectively 'a dead river.'",
+        "Trace metals found in the river include lead, zinc, copper, and chromium, exceeding Tamil Nadu Pollution Control Board (TNPCB) standards.",
+        "Residents and farmers allege dyeing/bleaching units discharge chemical effluent directly into the river at night or during rain, violating Madras High Court orders requiring wastewater treatment and reuse.",
+        "Sulphides from the river have seeped into surrounding groundwater, rendering agricultural land in Tirupur infertile.",
+        "The Noyyal is a tributary of the Cauvery; pollution here contributes to broader Cauvery basin degradation."
+      ],
+      "health_effects": [
+        "An IVF specialist (Dr. Nirmala Sadasivam) has noted a marked increase in infertility cases among people living along the Noyyal.",
+        "Communities using contaminated water report skin diseases, gastrointestinal infections, and respiratory ailments."
+      ],
+      "sources": ["The Wire Science", "Fabric of the World", "AccScience journal", "Deccan Herald (Cauvery)", "ResearchGate/CSE India studies"]
+    },
+
+    "varanasi": {
+      "water_bodies": ["Ganga River (Varanasi stretch)"],
+      "pollution_facts": [
+        "Heavy metals (lead, mercury, cadmium, chromium) in the Ganga at Varanasi are repeatedly found above safe limits.",
+        "Faecal coliform counts exceeding 4 million per 100ml have been recorded downstream near the Varuna confluence.",
+        "Varanasi is one of several major cities (with Kanpur, Prayagraj/Allahabad, Patna, Kolkata) whose combined sewage and industrial discharge have been flagged as pushing the Ganga toward a 'mega-environmental disaster.'",
+        "Every ~12 years the Kumbh Mela at nearby Prayagraj adds a major pollutant surge, complicating cleanup efforts both upstream (Kanpur) and downstream (Varanasi)."
+      ],
+      "health_effects": [
+        "Heavy metal contamination is linked in the literature to carcinogenic effects, liver and lung damage, neurological and skin diseases, and gastrointestinal disturbance via contaminated fish/water use.",
+        "Studies note a significant correlation between use of river water for bathing/laundry/drinking and waterborne disease rates in the city."
+      ],
+      "sources": ["ResearchGate (Assessment of Health of River Ganga at Varanasi)", "dialogue.earth", "SAGE Journals", "ScienceDirect (Kanpur-Varanasi spillover study)"]
+    },
+
+    "agra": {
+      "water_bodies": ["Yamuna River (Agra stretch)"],
+      "pollution_facts": [
+        "The Yamuna at Agra (and Mathura) is classified under the worst water-quality category ('Category E') — unsuitable even for irrigation in the strictest readings.",
+        "Delhi and Agra together are estimated to contribute about 90% of the Yamuna's total pollution load through untreated sewage.",
+        "Bacterial/metagenomic studies of Agra's Yamuna water have documented significant bacterial contamination requiring modern sequencing methods to fully characterize.",
+        "Pollution levels in the Yamuna reportedly more than doubled between 1993 and 2005 despite the government's Yamuna Action Plan spending."
+      ],
+      "health_effects": [
+        "No consolidated Agra-specific resident health study found yet — flag as research gap. Anchor messaging on the 'Category E' classification and the heritage-risk angle (Taj Mahal's foundation and surrounding ecosystem depend on the same river) instead."
+      ],
+      "sources": ["Wisdomlib/World Journal of Pharmaceutical Research", "bioRxiv metagenomics study", "Scribd Yamuna River Pollution Report"]
+    },
+
+    "kochi": {
+      "water_bodies": ["Vembanad Lake (Kerala backwaters)"],
+      "pollution_facts": [
+        "Vembanad is India's longest lake and a Ramsar-designated wetland of international importance — yet its water retention capacity has shrunk an estimated 85% in 120 years (storage down from 2,617.5 million cubic metres in 1900 to 387.87 million cubic metres by 2020), largely from encroachment.",
+        "A 2023 study (KUFOS) found plastic concentrations in Vembanad exceeding those of most global estuaries.",
+        "The NGT fined the Kerala government Rs 10 crore in March 2023 for failing to protect Vembanad and the Ashtamudi wetland under the 'polluter pays' principle.",
+        "The 2019 Maradu illegal-construction case exposed over 26,000 suspected violations along the Vembanad ecosystem; the Supreme Court ordered demolition of luxury villas built on encroached wetland.",
+        "Daily impact from hundreds of houseboats — discharging waste and churning sediment — is flagged by researchers as a bigger ongoing threat than the more visible construction violations."
+      ],
+      "health_effects": [
+        "No consolidated resident health-impact study found yet — flag as research gap. The strongest, most citable angle here is ecological/economic: declining fish stocks and livelihood loss for fishing communities, plus the loss of natural flood-buffering capacity that protects the city."
+      ],
+      "sources": ["Down To Earth (Vembanad obituary, NGT penalty)", "Earth5R", "Mongabay India", "KUFOS report"]
+    },
+
+    "bhopal": {
+      "water_bodies": ["Upper Lake", "Lower Lake"],
+      "pollution_facts": [
+        "A 2025 Madhya Pradesh Pollution Control Board (MPPCB) report classified Bhopal's Lower Lake water quality as Category 'C' — usable as a drinking source only after full conventional treatment and disinfection — and found it more contaminated than the Upper Lake.",
+        "Total coliform levels in the Lower Lake exceeded designated limits, attributed to inflow of untreated sewage and human excreta.",
+        "Mass fish mortality events were recorded near Khatlapura Ghat in April-May 2025, attributed by MPPCB to a combination of rising water temperature and organic pollution depleting dissolved oxygen — sometimes below 3 mg/L.",
+        "The Bhopal Municipal Corporation more than doubled its lake conservation budget for FY2025-26, from Rs 21 crore to Rs 46 crore, in response."
+      ],
+      "health_effects": [
+        "No consolidated resident health-impact study found yet — flag as research gap. Anchor on the 'requires treatment before drinking' classification and the fish-kill events as concrete, dated, sourced facts."
+      ],
+      "sources": ["Wikipedia (Lower Lake, Bhopal) citing MPPCB/Times of India 2025 reporting"]
+    },
+
+    "patna": {
+      "water_bodies": ["Ganga River (Patna stretch)"],
+      "pollution_facts": [
+        "Patna generates an estimated 286 million litres of sewage per day; treatment capacity covers only about 109 MLD, leaving roughly 177 MLD of untreated sewage entering the river daily through city drains.",
+        "At Gandhi Ghat, faecal coliform levels were found 36 times higher than the prescribed safe criteria.",
+        "Bihar State Pollution Control Board's own annual report found the Ganga and 21 other rivers across 27 districts in Bihar unfit even for bathing.",
+        "Despite this, holy dips and water collection for rituals continue daily at ghats in Patna — a real behavioral gap between documented risk and public practice worth addressing in education content.",
+        "An NGT review found sewage was being treated in only 2 of Bihar's 38 districts despite an estimated 1,700 MLD statewide sewage generation."
+      ],
+      "health_effects": [
+        "No consolidated Patna-specific resident health study found yet beyond the coliform/BOD data — flag as research gap, but the coliform figures (36x safe limit) are a strong, concrete, sourced fact on their own."
+      ],
+      "sources": ["PubMed (Ganga water quality Bihar region)", "Down To Earth", "IamRenew", "Deccan Herald (Bihar NGT)"]
+    },
+
+    "guwahati": {
+      "water_bodies": ["Bharalu River", "Brahmaputra River"],
+      "pollution_facts": [
+        "The Bharalu, a tributary of the Brahmaputra flowing through the heart of Guwahati, has been converted from a natural drainage channel into what a local environmentalist describes as 'entirely black,' acting as a sewage carrier straight into the Brahmaputra.",
+        "CPCB identified 60 severely polluted river stretches across Northeast India in Feb 2020 — challenging the region's 'pristine' image.",
+        "Heavy metal sediment studies found lead (Pb) exceeding sediment quality guidelines at all tested sites along the Bharalu, with moderate-to-severe enrichment indicated.",
+        "The Brahmaputra is the main source of drinking water for Guwahati and the whole valley, making Bharalu's pollutant load a direct upstream risk to that supply."
+      ],
+      "health_effects": [
+        "Local reporting links the sewage-carrying river directly to 'lack of potable water and increased disease' for residents, though no single consolidated epidemiological study was found — flag as research gap; anchor on the drinking-water-source risk framing instead."
+      ],
+      "sources": ["IJRASET case study", "PMC heavy metals study", "NEDA India / Assam water pollution blog", "Climate Fact Checks"]
+    },
+
+    "mathura": {
+      "water_bodies": ["Yamuna River"],
+      "pollution_facts": [
+        "Mathura sits on the same Priority-1 Yamuna stretch as Agra; a textile cluster (30 saari washing/printing units) discharges effluent, and the local CETP (6.5 MLD capacity) runs at under half capacity due to industry closures.",
+        "Grassroots campaigns (73 villages) have organized specifically against Yamuna pollution here, citing raw industrial effluent and municipal waste turning the river into what locals call 'a sewage canal.'"
+      ],
+      "health_effects": ["No consolidated health study found yet specific to Mathura — flag as research gap."],
+      "sources": ["NGT/Ganga-Yamuna review paper", "Deccan Herald (Mathura villages campaign)"]
+    },
+
+    "prayagraj": {
+      "water_bodies": ["Ganga River", "Yamuna River (Triveni Sangam confluence)"],
+      "pollution_facts": [
+        "A 2021-22 water-quality study across 8 sites over a 55km Ganga-Yamuna stretch found several locations — including Draupadi Ghat and Yamuna's Arail Kachar — rated 'poor' (WQI over 50): unsuitable for drinking, risky for bathing, hazardous for aquatic life.",
+        "Heavy Metal Contamination Index (HMCI) exceeded 70 at all 8 tested sites."
+      ],
+      "health_effects": ["Explicitly framed by researchers as a severe public health crisis for dependent communities; a Prayagraj-specific incidence figure wasn't found — flag as partial gap."],
+      "sources": ["India Water Portal (2025 Ganga-in-crisis study)"]
+    },
+
+    "ghaziabad": {
+      "water_bodies": ["Hindon River"],
+      "pollution_facts": [
+        "About 453 industries line the Hindon's banks within Ghaziabad district; the river is rated Category 'E' — unfit for bathing or aquatic life.",
+        "UPPCB testing found BOD at 54 mg/L (18x the permissible limit) with zero dissolved oxygen through most of the Ghaziabad-Noida stretch, worsening even after monsoon rain.",
+        "NGT has issued formal notice to UP's Chief Secretary over industrial effluent and inadequate sewage treatment on the Hindon."
+      ],
+      "health_effects": ["Research parallels Ghaziabad's Hindon pollution with Varanasi's documented enteric-disease outbreaks, though a Ghaziabad-specific incidence study wasn't found — flag as partial gap."],
+      "sources": ["ResearchGate (Hindon water quality)", "Pressreader/Hindustan Times", "Deccan Herald (NGT notice)"]
+    },
+
+    "noida": {
+      "water_bodies": ["Hindon River"],
+      "pollution_facts": [
+        "Downstream of Ghaziabad, the Hindon at Noida (Kulesra) showed zero dissolved oxygen consistently through the year and faecal coliform up to 1.1 million MPN/100ml — 440x the permissible limit.",
+        "The Kondli drain carries pollution from Delhi through Noida sectors before emptying into the Yamuna; residents depend heavily on groundwater since piped Ganga-sourced supply is insufficient, raising contamination risk."
+      ],
+      "health_effects": ["An NGT case appellant explicitly flagged groundwater contamination risk as 'unsafe and may pose serious health risks' — no broader epidemiological study found yet, flag as gap."],
+      "sources": ["Pressreader (Hindustan Times Noida)", "Pressreader (Kondli drain NGT report)"]
+    },
+
+    "faridabad_gurugram": {
+      "water_bodies": ["Yamuna River / Gurugram canal"],
+      "pollution_facts": [
+        "Yamuna re-enters Haryana near Faridabad after a 52km polluted stretch through Delhi carrying over 60 drains of partially/untreated effluent.",
+        "Haryana's Chief Minister formally protested to Delhi over 'highly polluted' water released into the Yamuna and the Gurugram canal, citing damage to agricultural productivity.",
+        "An estimated 1,000 cattle deaths/year in Faridabad alone are linked to plastic ingestion from street waste."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["Pressreader (Asian Age, Khattar letter)", "Deccan Herald/AFP (Faridabad cattle plastic study)"]
+    },
+
+    "amritsar": {
+      "water_bodies": ["Regional drains feeding the Sutlej basin"],
+      "pollution_facts": ["One of three cities (with Ludhiana and Jalandhar) directly studied in PGIMER research on drain-adjacent industrial contamination in the Sutlej basin."],
+      "health_effects": ["PGIMER Chandigarh study: 65% of blood samples from residents near drains in Amritsar, Ludhiana, and Jalandhar neighbourhoods showed DNA mutations."],
+      "sources": ["Sikh Philosophy Network (PGIMER study)"]
+    },
+
+    "jalandhar": {
+      "water_bodies": ["Regional drains feeding the Sutlej basin"],
+      "pollution_facts": [
+        "Jalandhar and Kapurthala continue dumping domestic waste and untreated industrial effluent into drains despite Punjab Pollution Control Board's stated environmental focus.",
+        "Historically, Sutlej-basin prosperity in Jalandhar depended on the river before industrial effluent inflow turned it into what locals call 'a source of disease and disaster.'"
+      ],
+      "health_effects": ["PGIMER Chandigarh study: 65% of blood samples from residents near drains in Amritsar, Ludhiana, and Jalandhar neighbourhoods showed DNA mutations."],
+      "sources": ["EcoHubMap (Punjab water pollution)", "Sikh Philosophy Network (PGIMER study)"]
+    },
+
+    "jaipur": {
+      "water_bodies": ["Dravyavati River"],
+      "pollution_facts": [
+        "The Dravyavati (57.5km, flowing through Jaipur) has deteriorated into what Wikipedia's own engineering sources describe as a nullah over the past century — comprehensively damaged by pollution, garbage, and debris; most of Jaipur's population lives within 10km of it.",
+        "Sewage mixed with domestic and industrial waste enters via the Nahri ka Nallah, Jawahar Nallah, and other tributary drains from the Walled City, Sanganer, and Pratap Nagar areas.",
+        "A rejuvenation project (with Tata Trusts) has made progress but residential-area sections like Kartarpura Nullah remain excluded despite lawsuits, and pose flash-flood/sinkhole risk during heavy rain."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["Wikipedia (Dravyavati River)"]
+    },
+
+    "kota": {
+      "water_bodies": ["Chambal River"],
+      "pollution_facts": [
+        "Chambal water quality is relatively clean upstream but shows localized pollution near Kota specifically around a thermal power plant, from solid waste dumping, untreated industrial/domestic discharge, and encroachment.",
+        "Kota is a major industrial and coaching-education hub of 1.5M+ residents; ongoing (2024-25) CCME-WQI monitoring is assessing pollution hotspots across multiple sampling sites near the plant."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["IJRASET (Chambal water quality review, Kota)"]
+    },
+
+    "madurai": {
+      "water_bodies": ["Vaigai River"],
+      "pollution_facts": [
+        "A study of Madurai's urban stretch of the Vaigai found physiochemical parameters (pH, nitrates, TDS, hardness, COD) far exceeding Bureau of Indian Standards permissible limits, worsened at the confluence of six urban drainage channels.",
+        "Separate research found heavy metal loads impacting surface water quality near Madurai city.",
+        "The Madras High Court has directed local bodies across Madurai, Theni, Dindigul, Sivaganga, and Ramanathapuram districts to file a formal pollution-prevention action plan with a timeline."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["SAGE Journals (Vaigai urbanization impact study)", "IASGyan"]
+    },
+
+    "nagpur": {
+      "water_bodies": ["Nag River"],
+      "pollution_facts": [
+        "The Nag River (originating at Ambazari Lake, running 16.5km through the city) functions largely as an open wastewater drainage system for Nagpur — the very river the city is named after.",
+        "A Rs 2,434-crore Nag River Pollution Rejuvenation project (Centre 60%, state 25%, Nagpur Municipal Corporation 15%, with Japan International Cooperation Agency financing) was cleared by the National River Conservation Directorate in Nov 2019.",
+        "A separate 16.58km stretch cleanup (Rs 295 crore Union Budget allocation within a Rs 2,000 crore project, targeting completion by 2032) is underway with Tata Consulting Engineers as project manager."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap. The scale of committed public cleanup funding is itself a strong, citable indicator of how serious the problem is."],
+      "sources": ["Wikipedia (Nag River)", "IJRASET water quality study", "NagpurHousing.com"]
+    },
+
+    "nashik": {
+      "water_bodies": ["Godavari River"],
+      "pollution_facts": [
+        "Turbidity in the Godavari at Nashik rises sharply downstream, linked partly to cremation ash and religious-ritual waste (flower garlands, offerings) entering the river alongside solid waste.",
+        "BOD spikes near sewage-carrying nalas from industrial areas, hotels, and slums along the riverbank, and near a weekly market and vehicle-washing site with no clear point source.",
+        "Researchers warn that without regular pollution control, the Godavari here risks the fate of the Nandini River, which vanished entirely in the 1940s along with its surrounding forest."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["Springer/Applied Water Science (Godavari WQI Nashik study)"]
+    },
+
+    "surat": {
+      "water_bodies": ["Tapi River"],
+      "pollution_facts": [
+        "The Tapi is Surat's prime source of drinking and irrigation water, yet CPCB classifies the stretch flowing through Surat city (about 22.4km) as polluted.",
+        "Water quality modeling shows dissolved oxygen dropping rapidly as treated/partially-treated municipal wastewater and industrial effluent are discharged in progressively higher loads.",
+        "Bacteriological studies found multiple pathogenic and faecal-indicator bacteria genera (E. coli, Salmonella, Shigella, Vibrio and others), with bacterial counts peaking in summer."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap; the presence of Vibrio and Salmonella genera is itself a concrete, citable public-health-risk indicator."],
+      "sources": ["Watconman.org (Tapi QUAL2Kw modeling study)", "Academia.edu (Tapi bacteriological/physicochemical study)"]
+    },
+
+    "vadodara": {
+      "water_bodies": ["Vishwamitri River"],
+      "pollution_facts": [
+        "The Vishwamitri shows measurably better water quality before entering Vadodara than after — a study found significant, directly-correlated degradation in water and sediment quality tied to sewage volume and solid-waste dumping at specific points within the city.",
+        "Despite the presence of sewage treatment plants, poor water quality persists and continues to affect aquatic ecology.",
+        "The river is also notable as an urban mugger-crocodile habitat, making its pollution an unusually visible wildlife-conservation issue alongside the public-health angle."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["ResearchGate (Vishwamitri spatial pollution study)", "IJEAB physicochemical assessment", "Wikipedia (Vishwamitri River)"]
+    },
+
+    "ranchi_jamshedpur": {
+      "note": "Grouped — both sit on the Subarnarekha river system in Jharkhand.",
+      "water_bodies": ["Subarnarekha River"],
+      "pollution_facts": [
+        "The Subarnarekha originates near Ranchi and flows through the industrial corridor supporting Jamshedpur; WQI assessments across four monitoring stations (including one at Ranchi) found moderate to poor water quality from untreated industrial and domestic effluent.",
+        "Nitrate concentrations exceeding 45 mg/L were recorded — a level linked to methemoglobinemia ('blue baby syndrome') risk in infants.",
+        "CPCB has periodically flagged stretches of the river as polluted, requiring formal action plans under the National River Conservation Plan."
+      ],
+      "health_effects": ["The methemoglobinemia risk from elevated nitrates is the strongest concrete, sourced health fact found for this river — a strong 'did you know' candidate for infant/maternal health messaging."],
+      "sources": ["Academia.edu (Subarnarekha WQI study)", "Anantam IAS (Subarnarekha explainer)", "Wikipedia (Subarnarekha River)"]
+    },
+
+    "bhubaneswar": {
+      "water_bodies": ["Kuakhai River (Mahanadi distributary)"],
+      "pollution_facts": [
+        "The Kuakhai, a Mahanadi distributary flowing past Bhubaneswar, shows visibly worsening pollution after major festivals, with reduced water flow and heavy dumping of festival/puja waste.",
+        "Government parliamentary data (Toxics Link) lists 19 polluted river/drain segments across Odisha under the National River Conservation Plan, including Kuakhai and other Mahanadi distributaries near Bhubaneswar and Cuttack.",
+        "Heavy nutrient loads from urban centers like Bhubaneswar are noted by river researchers as clogging Mahanadi delta distributaries generally."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["Wikipedia (Kuakhai River)", "SANDRP (Odisha Rivers Profile)", "Toxics Link (Parliament Q&A on river pollution)"]
+    },
+
+    "raipur": {
+      "water_bodies": ["Kharun River"],
+      "pollution_facts": [
+        "A stretch of the Kharun near Jamrao (close to Raipur) was found severely polluted in physicochemical testing, while other stretches (e.g. near Jheet Ufra) retained good water quality — showing the pollution is concentrated at specific urban/industrial discharge points rather than uniform along the river.",
+        "The river has multiple identified point sources: industrial effluent outfalls and domestic sewage outfalls."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["ResearchGate (Kharun River water quality evaluation)"]
+    },
+
+    "visakhapatnam": {
+      "note": "Lighter/fallback entry — anchored on state-level CPCB data pending a dedicated city-specific deep dive.",
+      "water_bodies": ["Local drains/creeks feeding the Bay of Bengal; state rivers under CPCB monitoring"],
+      "pollution_facts": [
+        "CPCB-monitored polluted rivers in Andhra Pradesh include the Kundu, Tungabhadra, Godavari, Krishna, and Nagavali — Visakhapatnam sits within this state's broader river-pollution monitoring net.",
+        "As a major port and industrial city, Visakhapatnam faces additional coastal/industrial effluent pressure not yet broken out with city-specific sourced data here."
+      ],
+      "health_effects": ["Not yet researched at city level — flag as priority for a follow-up research pass."],
+      "sources": ["Down To Earth (351 Polluted River Stretches list)"]
+    },
+
+    "vijayawada": {
+      "water_bodies": ["Krishna River"],
+      "pollution_facts": [
+        "Krishna, groundwater, overhead tanks, and hand bores are Vijayawada's major drinking-water sources; water availability has decreased over the past decade due to upstream dams while groundwater quality has deteriorated.",
+        "Key documented issues: salinity, waterlogging, water contamination, and sewage mixing with canal/drinking water infrastructure, worsened by excessive fertilizer/aquaculture use and poor drainage.",
+        "CPCB-level Krishna river monitoring (across Karnataka and Andhra Pradesh) shows fluctuating dissolved oxygen, BOD, and faecal coliform readings across monitored locations."
+      ],
+      "health_effects": ["No consolidated resident health-impact study found yet — flag as research gap."],
+      "sources": ["Scribd (Vijayawada Water Management Issues)", "arXiv (Covid-19 impact on Indian river pollution, Krishna data)"]
+    },
+
+    "chandigarh": {
+      "note": "Lighter/fallback entry — anchored on regional CPCB data pending a dedicated city-specific deep dive.",
+      "water_bodies": ["Sukhna Lake", "Patiala-ki-Rao choe (seasonal stream)"],
+      "pollution_facts": [
+        "As a planned city, Chandigarh has comparatively better civic infrastructure than most cities in this dataset, but sits in the same Sutlej-Ghaggar basin region as the heavily-documented Buddha Nullah pollution corridor (Ludhiana/Amritsar/Jalandhar) — not yet broken out with city-specific sourced data here."
+      ],
+      "health_effects": ["Not yet researched at city level — flag as priority for a follow-up research pass."],
+      "sources": ["Contextual — Sutlej basin regional data"]
+    },
+
+    "gwalior": {
+      "note": "Lighter/fallback entry — anchored on regional CPCB data pending a dedicated city-specific deep dive.",
+      "water_bodies": ["Local drains feeding the Chambal system"],
+      "pollution_facts": [
+        "Gwalior sits within the wider Chambal basin also monitored near Kota — the Chambal is generally cleaner upstream but has documented urban/industrial pollution pressure points; a Gwalior-specific breakdown wasn't found in this pass."
+      ],
+      "health_effects": ["Not yet researched at city level — flag as priority for a follow-up research pass."],
+      "sources": ["Contextual — Chambal basin regional data"]
+    },
+
+    "aurangabad_chhatrapati_sambhajinagar": {
+      "note": "Lighter/fallback entry — anchored on regional CPCB/state data pending a dedicated city-specific deep dive.",
+      "water_bodies": ["Kham River"],
+      "pollution_facts": [
+        "Maharashtra recorded the highest count of CPCB-identified polluted river stretches of any state (53-54 depending on year) — Aurangabad/Chhatrapati Sambhajinagar's own Kham River wasn't individually sourced in this pass but sits within this high-pollution state context alongside Mumbai's Mithi, Nashik's Godavari, and Nagpur's Nag River, all separately documented above."
+      ],
+      "health_effects": ["Not yet researched at city level — flag as priority for a follow-up research pass."],
+      "sources": ["Down To Earth (351 Polluted River Stretches list)"]
+    },
+
+    "thiruvananthapuram": {
+      "note": "Lighter/fallback entry — anchored on regional data pending a dedicated city-specific deep dive.",
+      "water_bodies": ["Karamana River", "Akkulam-Veli Lake"],
+      "pollution_facts": [
+        "Kerala's most-cited freshwater pollution crisis in this dataset is Kochi's Vembanad Lake (see 'kochi' entry) — Thiruvananthapuram's own water bodies weren't individually sourced in this pass but face similar backwater/wetland encroachment and houseboat/tourism pressure patterns documented for Vembanad."
+      ],
+      "health_effects": ["Not yet researched at city level — flag as priority for a follow-up research pass."],
+      "sources": ["Contextual — Kerala backwater pollution pattern"]
+    },
+
+    "dehradun": {
+      "note": "Lighter/fallback entry — anchored on state-level CPCB data pending a dedicated city-specific deep dive.",
+      "water_bodies": ["Rispana River", "Bindal River"],
+      "pollution_facts": [
+        "CPCB's national assessment found Uttarakhand to be one of the few states with permissible faecal-coliform levels at all tested monitoring stations — comparatively better than most states in this dataset — though Dehradun's own Rispana/Bindal streams (heavily encroached, seasonal) weren't individually sourced in this pass."
+      ],
+      "health_effects": ["Not yet researched at city level — flag as priority for a follow-up research pass."],
+      "sources": ["Down To Earth (Sewage overload / Ganga faecal coliform report, Uttarakhand data point)"]
+    }
+  },
+
+  "water_body_pollution_by_city": {
+    "refresh_cadence": "CPCB assessments run on ~2-year cycles; last published 2023 (vs 2022 baseline)",
+    "national_summary": {
+      "stat": "296 polluted river stretches identified across 271 rivers in 32 states/UTs (2023), down slightly from 311 stretches / 279 rivers in 2022",
+      "metric": "Biological Oxygen Demand (BOD). BOD > 3 mg/L = unfit for bathing. BOD > 30 mg/L = 'Priority 1', most polluted.",
+      "worst_states_by_stretch_count": ["Maharashtra (54)", "Kerala (31)", "Madhya Pradesh (18)", "Manipur (18)", "Karnataka (14)"],
+      "priority_1_examples": ["Yamuna (Delhi)", "Sabarmati (Ahmedabad)", "Chambal (Madhya Pradesh)", "stretches of Tungabhadra"],
+      "worsening_rivers_2023": ["Jhelum (J&K)", "Ganga & Sikrahna (Bihar)", "Hasdeo & Mahanadi (Chhattisgarh)", "Cauvery & Tungabhadra (Karnataka)", "Periyar (Kerala)", "Krishna (Telangana)"],
+      "source": "CPCB 2023 Polluted River Stretches report, via Vajiram & Ravi / RACE IAS / House of UPSC"
+    },
+    "note": "Per-city detail now lives in the top-level 'cities' object above (hyderabad, delhi, bengaluru, mumbai, chennai) — this section holds only the national CPCB summary.",
+    "app_feature_design": "Map user's selected city (dropdown or geolocation-to-nearest-metro) to the matching entry in the top-level 'cities' object. Show: pollution_facts, health_effects, and source+year. Add more metros before submission if targeting beyond these 5."
+  },
+
+  "infrastructure_demand_bins_toilets": {
+    "refresh_cadence": "periodic (SBM/NFHS surveys, NGO audits)",
+    "the_benchmark_to_cite_in_app": "Swachh Bharat Mission guideline: one public toilet complex per 7 km. Use this as the standard your 'demand infrastructure' feature measures a locality against.",
+    "facts": [
+      {"stat": "Bengaluru has just one public toilet complex per 24 km of road — roughly a third of the SBM guideline of one per 7 km", "source": "Janaagraha survey via Deccan Herald", "year": "undated, recent"},
+      {"stat": "Only 38% of urban Indian households (and 6% of rural) use a 'safely managed' toilet, the top tier of the WHO/JMP sanitation ladder", "source": "IWA Publishing, NSS-based study", "year": 2024},
+      {"stat": "Around 60% of toilets built under early Swachh Bharat Mission construction lacked proper water supply, making many unusable", "source": "NSSO survey via Hindustan Times", "year": 2017},
+      {"stat": "204 surveyed Bengaluru public toilets scored zero on a usability/amenities audit — present but non-functional (no flush, no bins)", "source": "Janaagraha survey via Deccan Herald"}
+    ],
+    "app_feature_design": "Citizens raise/upvote a 'demand' pin for a bin or toilet at a location. Once upvotes cross a threshold (or the area falls below the 1-per-7km SBM benchmark, calculable from existing toilet pin density on your own map), auto-flag it as 'infrastructure gap — eligible under SBM guideline' for the municipal dashboard. This gives officials a defensible, rule-based prioritization list instead of an arbitrary petition count."
+  },
+
+  "proof_of_concept_indore": {
+    "why_it_matters": "Indore is not aspirational theory — it's a live, city-scale example that almost every feature in this app already works in practice somewhere in India. Use it as your pitch's 'this is provably possible' anchor.",
+    "facts": [
+      {"stat": "Indore has been India's cleanest city multiple consecutive years running in the Swachh Survekshan rankings", "source": "Smart City Indore / multiple press"},
+      {"stat": "Over 850 GPS-enabled collection vehicles run fixed, centrally-tracked routes across all 85 wards, with vehicles split into compartments for wet/dry/hazardous waste", "source": "UpshotBrandMedia, BuildBetterBharat"},
+      {"stat": "The Indore Municipal Corporation set up a helpline with a mandated 48-hour resolution SLA for citizen-reported problems — the same escalation-window logic this app proposes", "source": "Scroll.in / IndiaSpend"},
+      {"stat": "100% of households and bulk generators segregate waste at source; QR-code tracking audits bulk waste generators for compliance", "source": "BuildBetterBharat"},
+      {"stat": "The city processes 1,200+ tonnes of waste/day; wet waste feeds a bio-CNG plant (largest of its kind in Asia) powering city buses, dry waste goes to material recovery facilities", "source": "UpshotBrandMedia"}
+    ],
+    "app_relevance": "The 48-hour Indore helpline SLA is a strong, real precedent to cite alongside the Right-to-Public-Services legal basis for your auto-escalation feature — you're not inventing a timeframe, you're matching one a real Indian municipal corporation already uses successfully."
+  },
+
+  "recycling_circular_economy": {
+    "refresh_cadence": "static context + indicative price ranges (verify locally before shipping)",
+    "context": [
+      "India's informal recycling workforce (kabadiwalas/waste pickers) is estimated at 1.5-4 million people, one of the largest informal employment sectors in urban India.",
+      "Historically the informal sector handled an estimated 99% of India's recycling, though policy (EPR framework) has shifted roughly 40% of that volume toward formal, safer recycling channels over the last few years.",
+      "Digital 'kabadiwala' platforms already operate at scale: The Kabadiwala (15 cities incl. Hyderabad), Scrapdeal (Pune), Kabadiwalla Connect (Chennai-origin, IoT-enabled), MetalMandi (B2B scrap pricing, 2 lakh+ downloads, 28 states)."
+    ],
+    "indicative_kabadiwala_prices_fy2024_25": [
+      {"material": "PET bottles", "price_per_kg_inr": "8-15"},
+      {"material": "HDPE plastic", "price_per_kg_inr": "10-18"},
+      {"material": "Mixed plastic", "price_per_kg_inr": "3-8"},
+      {"material": "Newspaper", "price_per_kg_inr": "8-14"},
+      {"material": "Cardboard", "price_per_kg_inr": "5-9"},
+      {"material": "Steel scrap", "price_per_kg_inr": "25-35"},
+      {"material": "Aluminium", "price_per_kg_inr": "80-110"},
+      {"material": "Copper wire", "price_per_kg_inr": "350-500"}
+    ],
+    "price_source": "Adhara Viveka glossary, indicative only — varies by city/dealer, verify before displaying as authoritative in-app",
+    "app_feature_design": "For the recycling/circular-economy track: let citizens log dry-waste weight before pickup and see an indicative resale value (small nudge to segregate properly), and/or a directory of formal digital-kabadiwala pickup services by city, rather than trying to build a live pricing engine yourself."
+  },
+
+  "aqi_realtime_source": {
+    "type": "This ONE section can legitimately be real-time",
+    "how": "Open Government Data Platform India (data.gov.in) publishes a real-time National AQI catalog API sourced from CPCB monitoring stations (SO2, NO2, PM10, PM2.5, CO, O3). Free, government-sourced, city/station-level.",
+    "alt_mirror": "aqicn.org mirrors the same CPCB station data per-city if a simpler API/JSON feed is needed for a hackathon timeline.",
+    "app_relevance": "Tie AQI spikes to the 'open burning of waste is a documented contributor to particulate pollution' framing — don't overclaim causation for a single city's number on a given day.",
+    "source": "data.gov.in, CPCB National Air Quality Index, aqicn.org"
+  }
+}
