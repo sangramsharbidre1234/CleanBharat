@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Nature-inspired palette — deep forest green + marigold orange,
+     tied to the landscape slideshow and "Clean, Green Bharat" theme */
+  --color-ink: #123832;
+  --color-ink-light: #1F5245;
+  --color-amber: #FF8A3D;
+  --color-amber-dark: #E56A1D;
+  --color-alert: #D7263D;
+  --color-alert-light: #FBE4E7;
+  --color-success: #2FA84F;
+  --color-success-light: #E3F5E8;
+  --color-paper: #F8FAF7;
+  --color-ink-text: #14201C;
+
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink-text);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-ref {
+  font-family: var(--font-mono);
+}
+
+/* Leaflet map container needs an explicit height or it collapses to 0 */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+}
+
+/* Signature element: status badges styled like an official stamp */
+.stamp-badge {
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: 600;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Slow ambient zoom for the hero landscape slideshow — subtle, not distracting */
+@keyframes kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+.landscape-kenburns {
+  animation: kenburns 16s ease-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landscape-kenburns {
+    animation: none;
+  }
+}
